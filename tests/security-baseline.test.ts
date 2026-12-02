@@ -123,15 +123,17 @@ test('workflow pins verified Node 24 Actions with exact version labels and a sta
   )
 })
 
-test('Astro and the RSS parser retain the compatible security patch baseline', () => {
+test('Astro, ESLint and RSS retain the compatible security patch baseline', () => {
   const manifest = JSON.parse(
     readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
   )
   assert.equal(manifest.devDependencies.astro, '^7.4.7')
   assert.equal(
     manifest.pnpm.overrides['@astrojs/rss>fast-xml-parser'],
-    '5.12.0',
+    '5.12.1',
   )
+  const requireESLint = createRequire(import.meta.resolve('eslint'))
+  assert.equal(requireESLint('cross-spawn/package.json').version, '7.1.0')
   const astro = JSON.parse(
     readFileSync(new URL(import.meta.resolve('astro/package.json')), 'utf8'),
   )

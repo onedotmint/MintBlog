@@ -22,7 +22,7 @@ const consumers = [
 for (const [name, entry] of consumers) {
   test(`${name} resolves patched minimatch and retains matching APIs`, () => {
     const requireConsumer = createRequire(entry)
-    assert.equal(requireConsumer('minimatch/package.json').version, '11.0.1')
+    assert.equal(requireConsumer('minimatch/package.json').version, '11.0.8')
     const { Minimatch, minimatch } = requireConsumer('minimatch')
     const matcher = new Minimatch('src/**/*.{ts,astro}', { dot: true })
     assert.equal(matcher.pattern, 'src/**/*.{ts,astro}')

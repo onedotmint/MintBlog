@@ -22,12 +22,13 @@ TypeScript 7 不在当前 `@astrojs/check` 和 typescript-eslint 的支持范围
 ## 安全修复
 
 - 删除 `astro-robots-txt`，不再引入旧 Zod 3。原生 `src/pages/robots.txt.ts` 保留允许抓取和 sitemap 地址，并自动跟随站点域名及 base。不能把旧插件强压到 Zod 4：它在加载时使用已经移除的函数 schema API。
-- `minimatch@<11.0.1` override 到 11.0.1，覆盖 ESLint、config-array、TS-estree、a11y 工具链共享副本。这是跨主版本兼容处理，不是普通补丁；`tests/minimatch-compat.test.ts` 检查匹配/忽略边界与实际 ESLint 消费。上游改用安全范围后再评估移除。
+- `minimatch@<11.0.8` override 到 11.0.8，覆盖 ESLint、config-array、TS-estree、a11y 工具链共享副本。这是跨主版本兼容处理，不是普通补丁；`tests/minimatch-compat.test.ts` 检查匹配/忽略边界与实际 ESLint 消费。上游改用安全范围后再评估移除。
+- 仅对 `eslint>cross-spawn` 设置 7.1.0 override，修复 Windows 命令注入公告 [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)，仍在 ESLint 的 `^7.0.6` 范围内。
 - 新版 Satori 仍固定旧 fflate，使用 `satori>fflate` override 到 0.7.5，修复恶意 ZIP64 无限循环问题；不全局替换无关消费者。
 - 保留 KaTeX 0.18.10 的既有安全 override，并显式声明同版依赖以打包 CSS/字体。浏览器不再从 jsDelivr 动态获取公式资源。
 
 - Astro 最低版本提高到 `^7.4.7`，锁定解析为 7.4.7，修复 [GHSA-r3h5-4585-7x3w](https://github.com/advisories/GHSA-r3h5-4585-7x3w)。该公告涉及 Node 适配器图像端点；本站仍为静态构建，不因部署方式不同而忽略依赖审计。
-- 仅对 `@astrojs/rss>fast-xml-parser` 设置 5.12.0 override，修复 [GHSA-474x-hrwr-fgx4](https://github.com/advisories/GHSA-474x-hrwr-fgx4)。仍满足 RSS 的 `^5.5.7` 范围，不新增直接依赖；上游要求安全最低版本后再移除。回归测试覆盖真实 RSS 的中文、XML 转义与自定义字段。
+- 仅对 `@astrojs/rss>fast-xml-parser` 设置 5.12.1 override，修复 [GHSA-7cfw-w2rf-f3jc](https://github.com/advisories/GHSA-7cfw-w2rf-f3jc)。仍满足 RSS 的 `^5.5.7` 范围，不新增直接依赖；上游要求安全最低版本后再移除。回归测试覆盖真实 RSS 的中文、XML 转义与自定义字段。
 - p5 最低版本提高到 `^2.4.0`。该版本不再依赖 i18next，移除了触发 [GHSA-6jcc-5g8w-32mx](https://github.com/advisories/GHSA-6jcc-5g8w-32mx) 的依赖链；审计门禁不变。
 
 - 兼容性约束：仅使用 `@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime` override 到稳定版 1.11.3，修复 Astro check 的 core 1.x 桥接因宽泛 peer 解析到 runtime 2.x 而出现的 `bridge.deleteEnv` 崩溃。不得全局覆盖 runtime：Rolldown 的可选 WASM 分支使用 core 2.0.0-beta.2，必须保留配套 runtime 2.0.0-beta.2。升级旧桥接后再评估移除此局部约束，不通过关闭 strict peer 或忽略检查掩盖。
