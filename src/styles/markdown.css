@@ -98,7 +98,6 @@ html.dark .prose {
 .prose em {
   color: var(--fg-deep);
   font-size: 1.05em;
-  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 }
 
 .prose details summary {
@@ -333,7 +332,6 @@ html:not(.dark) .img-dark {
   border-radius: 9999px;
   border-width: 0px !important;
 
-  font-family: var(--font-condensed);
   color: var(--fg-light) !important;
   font-size: 0.875rem;
   line-height: 1.25rem;
@@ -362,7 +360,6 @@ html:not(.dark) .img-dark {
   border-radius: 0.25rem;
   border-width: 0px !important;
 
-  font-family: var(--font-condensed);
   color: var(--fg-light) !important;
   line-height: 100%;
 

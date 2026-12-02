@@ -189,7 +189,7 @@ if (images && images.length > 0) {
         )}
         <div class="flex flex-col px-3 pt-2 pb-1">
           <div class="flex flex-col gap-1 pb-1.5 b-b b-b-[#8884]">
-            <p class="text-sm font-600">{external.title}</p>
+            <p class="font-heading text-sm">{external.title}</p>
             <p class="text-xs">{external.description}</p>
           </div>
           <div class="flex items-center gap-1 pt-1 text-[0.72rem] op-70">
@@ -241,7 +241,7 @@ if (images && images.length > 0) {
           set:html={html}
         />
       )}
-      {text && <p class="prose">{text}</p>}
+      {text && <p class="prose font-heading">{text}</p>}
       {description && (
         <p class="mt-2 text-sm op-60 break-words">{description}</p>
       )}

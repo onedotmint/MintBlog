@@ -2,6 +2,8 @@
 
 一点薄荷的个人博客，使用 Astro 静态站构建。
 
+**字体声明：** MintBlog 使用 HarmonyOS Sans 字体。详见[字体来源与许可](public/fonts/README.md)。
+
 ## 开发
 
 ```bash

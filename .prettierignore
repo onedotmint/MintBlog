@@ -1,2 +1,5 @@
 pnpm-lock.yaml
 .local/
+# Preserve the upstream IPA license text verbatim.
+public/fonts/ipa-font-license.md
+public/fonts/LICENSE_CHS.md

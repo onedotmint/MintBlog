@@ -52,18 +52,22 @@ test('OG font configuration and generator agree on WOFF2', () => {
   assert.match(generator, /item\.format === 'woff2'/)
 })
 
-test('the body font stack puts bundled Chinese glyphs before system fallbacks', () => {
-  const config = readFileSync(
-    new URL('../astro.config.ts', import.meta.url),
-    'utf8',
-  )
+test('site font stacks keep the requested faces ahead of their fallbacks', () => {
+  const styles = new URL('../src/styles/fonts.css', import.meta.url)
+  const css = readFileSync(styles, 'utf8')
   const uno = readFileSync(
     new URL('../unocss.config.ts', import.meta.url),
     'utf8',
   )
   assert.match(
-    config,
-    /cssVariable: '--font-sans',[\s\S]*?fallbacks: \['Noto Sans SC Variable', \.\.\.sansFallbacks\]/,
+    css,
+    /--font-sans:\s*Switzer, 'HarmonyOS Sans SC', ui-sans-serif/,
   )
+  assert.match(
+    css,
+    /--font-heading: Satoshi, 'MintBlog XiHei', var\(--font-sans\)/,
+  )
+  assert.match(css, /--font-mono: 'Maple Mono', ui-monospace/)
   assert.match(uno, /sans: 'var\(--font-sans\)'/)
+  assert.match(uno, /mono: 'var\(--font-mono\)'/)
 })

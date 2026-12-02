@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
 import {
@@ -76,10 +75,8 @@ const webPageData = {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font -->
-<Font cssVariable="--font-sans" preload />
-<Font cssVariable="--font-mono" />
-<Font cssVariable="--font-condensed" />
+<!-- Latin webfonts are fetched on demand from Fontshare. -->
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
 
 <!-- Primary Metadata -->
 <title>{pageTitle}</title>

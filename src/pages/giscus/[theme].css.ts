@@ -15,7 +15,9 @@ const themeCss = {
  * Resolves the CSS for a Giscus font face based on the specified style.
  */
 function resolveGiscusFontFace(style: string, requestUrl: URL) {
-  const font = fontData['--font-sans']?.find((item) => item.style === style)
+  const font = fontData['--font-giscus-sans']?.find(
+    (item) => item.style === style,
+  )
   const source = font?.src.find((item) => item.format === 'woff2')
   if (!source)
     throw new Error(`Unable to find Inter ${style} WOFF2 source for Giscus.`)

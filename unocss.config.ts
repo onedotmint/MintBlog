@@ -54,7 +54,6 @@ export default defineConfig<PresetWind3Theme>({
         ...theme.fontFamily,
         sans: 'var(--font-sans)',
         mono: 'var(--font-mono)',
-        condensed: 'var(--font-condensed)',
       },
     }
   },

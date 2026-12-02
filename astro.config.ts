@@ -18,17 +18,6 @@ const sansFallbacks = [
   'sans-serif',
 ]
 
-const monoFallbacks = [
-  'ui-monospace',
-  'SFMono-Regular',
-  'Menlo',
-  'Monaco',
-  'Consolas',
-  '"Liberation Mono"',
-  '"Courier New"',
-  'monospace',
-]
-
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: SITE.website,
@@ -53,28 +42,8 @@ export default defineConfig({
     {
       provider: fontProviders.fontsource(),
       name: 'Inter',
-      cssVariable: '--font-sans',
+      cssVariable: '--font-giscus-sans',
       weights: ['100 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff2'],
-      fallbacks: ['Noto Sans SC Variable', ...sansFallbacks],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'DM Mono',
-      cssVariable: '--font-mono',
-      weights: [400],
-      styles: ['normal'],
-      subsets: ['latin'],
-      formats: ['woff2'],
-      fallbacks: monoFallbacks,
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Roboto Condensed',
-      cssVariable: '--font-condensed',
-      weights: [400],
       styles: ['normal'],
       subsets: ['latin'],
       formats: ['woff2'],
